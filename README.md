@@ -93,9 +93,9 @@ order: 1000
 
 Постоянное требование пользователя для агента: после задачи с изменениями выполнить проверки, создать коммит и всегда отправить готовые изменения в `origin/main` без дополнительного подтверждения. Push запускает публикацию; агент дожидается workflow и проверяет сайт. Правило закреплено в `AGENTS.md`; явная просьба не отправлять изменения в конкретной задаче имеет приоритет.
 
-`.github/workflows/build-check.yml` проверяет pull request в `main`. После push в `main` workflow `.github/workflows/deploy-pages.yml` собирает сайт, выполняет проверки, загружает только `_site/` как Pages artifact и проверяет опубликованные HTTPS-адреса. Workflow также поддерживает ручной запуск.
+`.github/workflows/build-check.yml` проверяет pull request в `main`. После push в `main` workflow `.github/workflows/build-archive.yml` собирает сайт, выполняет все проверки, упаковывает готовый `_site/` в архивы `glossary-site.zip` и `glossary-site.tar.gz` и прикрепляет их к запуску как артефакты для скачивания. Workflow также поддерживает ручной запуск.
 
-В настройках репозитория источник GitHub Pages — GitHub Actions, пользовательский домен — `glossary.ufacsdb.ru`. В `site/_config.yml` заданы `url: "https://glossary.ufacsdb.ru"` и пустой `baseurl`: сайт работает из корня домена. Проверка в workflow использует адрес, возвращённый GitHub Pages при публикации, с принудительным HTTPS. `_site/` не коммитится.
+Сайт не публикуется на GitHub Pages. Архив скачиваешь в разделе **Actions → запуск → Artifacts** (или `gh run download`) и выкладываешь на свой сервер в корень домена. В `site/_config.yml` заданы `url: "https://glossary.ufacsdb.ru"` и пустой `baseurl`: сайт работает из корня домена. `_site/` не коммитится.
 
 ## Поисковая оптимизация и аналитика
 
