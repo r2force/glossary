@@ -32,18 +32,15 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Test, build and verify
         run: PYTHON=python scripts/check.sh
-      - name: Package site into archives
+      - name: Package site into archive
         run: |
           set -euo pipefail
           (cd _site && zip -qr ../glossary-site.zip .)
-          tar -czf glossary-site.tar.gz -C _site .
-          ls -lh glossary-site.zip glossary-site.tar.gz
+          ls -lh glossary-site.zip
       - name: Upload archive artifact
         uses: actions/upload-artifact@v5
         with:
           name: glossary-site
-          path: |
-            glossary-site.zip
-            glossary-site.tar.gz
+          path: glossary-site.zip
           if-no-files-found: error
           retention-days: 90

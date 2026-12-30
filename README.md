@@ -93,7 +93,7 @@ order: 1000
 
 Постоянное требование пользователя для агента: после задачи с изменениями выполнить проверки, создать коммит и всегда отправить готовые изменения в `origin/main` без дополнительного подтверждения. Push запускает публикацию; агент дожидается workflow и проверяет сайт. Правило закреплено в `AGENTS.md`; явная просьба не отправлять изменения в конкретной задаче имеет приоритет.
 
-`.github/workflows/build-check.yml` проверяет pull request в `main`. После push в `main` workflow `.github/workflows/build-archive.yml` собирает сайт, выполняет все проверки, упаковывает готовый `_site/` в архивы `glossary-site.zip` и `glossary-site.tar.gz` и прикрепляет их к запуску как артефакты для скачивания. Workflow также поддерживает ручной запуск.
+`.github/workflows/build-check.yml` проверяет pull request в `main`. После push в `main` workflow `.github/workflows/build-archive.yml` собирает сайт, выполняет все проверки, упаковывает готовый `_site/` в архив `glossary-site.zip` и прикрепляет его к запуску как артефакт для скачивания. Workflow также поддерживает ручной запуск.
 
 Сайт не публикуется на GitHub Pages. Архив скачиваешь в разделе **Actions → запуск → Artifacts** (или `gh run download`) и выкладываешь на свой сервер в корень домена. В `site/_config.yml` заданы `url: "https://glossary.ufacsdb.ru"` и пустой `baseurl`: сайт работает из корня домена. `_site/` не коммитится.
 
